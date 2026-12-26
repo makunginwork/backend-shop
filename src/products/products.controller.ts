@@ -31,12 +31,6 @@ export class ProductsController {
     return this.productsService.create(dto, file);
   }
 
-  @Controller('products')
-export class ProductsController {
-  constructor(private readonly productsService: ProductsService) {}
-
-  // ... (เมธอด create เหมือนเดิม)
-
   @Get()
   findAll(
     @Query('keyword') keyword?: string,
