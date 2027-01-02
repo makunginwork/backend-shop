@@ -38,7 +38,6 @@ export class ProductsController {
     @Query('maxPrice') maxPrice?: string,
     @Query('sort') sort?: string,
   ) {
-    // แก้ไข: ตรวจสอบค่าว่างจาก Frontend (เช่น "" หรือ "null") ก่อนส่งเข้า Service
     const cleanKeyword = keyword?.trim() || undefined;
     const cleanMinPrice = (minPrice && minPrice !== '') ? Number(minPrice) : undefined;
     const cleanMaxPrice = (maxPrice && maxPrice !== '') ? Number(maxPrice) : undefined;
@@ -56,13 +55,11 @@ export class ProductsController {
     return this.productsService.findOne(id);
   }
 
-  // --- [ส่วนที่แก้ไข] เพิ่มการรับไฟล์รูปภาพตอน Update ---
   @Patch(':id')
-  @UseInterceptors(FileInterceptor('image')) // 1. ต้องมี Interceptor
+  @UseInterceptors(FileInterceptor('image'))
   update(
     @Param('id') id: string, 
     @Body() updateProductDto: UpdateProductDto,
-    // 2. รับไฟล์และตรวจสอบขนาดเหมือนตอน Create
     @UploadedFile(
       new ParseFilePipe({
         fileIsRequired: false, 
@@ -73,7 +70,6 @@ export class ProductsController {
     )
     file?: Express.Multer.File,
   ) {
-    // 3. ส่ง file ไปที่ Service ด้วย
     return this.productsService.update(id, updateProductDto, file);
   }
 
